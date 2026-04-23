@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-dark: #0a111a;
+  --bg-card: rgba(26, 35, 50, 0.7);
+  --primary: #06b6d4;
+  --primary-hover: #0891b2;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --accent-green: #22d3ee;
+  --accent-red: #f43f5e;
+  --border: rgba(6, 182, 212, 0.2);
+  --glass: rgba(10, 17, 26, 0.8);
+}
+
+* {
+  @apply box-border m-0 p-0;
+}
+
+@layer base {
+  body {
+    @apply bg-dark-900 text-slate-100 font-sans min-h-screen;
+    background-image: url('/bg-graphite.png');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    background-color: #05141b;
+  }
+
+  body::before {
+    content: "";
+    @apply fixed inset-0 -z-10 pointer-events-none;
+    background:
+      radial-gradient(circle at 18% 18%, rgba(34, 211, 238, 0.2) 0%, rgba(34, 211, 238, 0) 34%),
+      radial-gradient(circle at 82% 12%, rgba(6, 182, 212, 0.18) 0%, rgba(6, 182, 212, 0) 30%),
+      linear-gradient(180deg, rgba(4, 29, 39, 0.72) 0%, rgba(4, 18, 25, 0.9) 100%);
+    backdrop-filter: saturate(1.05);
+  }
+}
+
+@layer components {
+  .dashboard-container {
+    @apply flex min-h-screen backdrop-blur-xs;
+  }
+
+  .sidebar {
+    @apply w-64 bg-glass border-r border-cyan-500 py-8 px-6 flex flex-col z-10;
+  }
+
+  .main-content {
+    @apply flex-1 py-8 px-12 overflow-y-auto;
+  }
+
+  .card {
+    @apply bg-opacity-70 backdrop-blur-md border border-cyan-500 rounded-2xl p-6 mb-6 transition-all duration-300 shadow-lg;
+    background-color: var(--bg-card);
+    border-color: var(--border);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 
+                0 0 15px rgba(6, 182, 212, 0.05);
+  }
+
+  .card:hover {
+    @apply border-opacity-100;
+    border-color: rgba(6, 182, 212, 0.4);
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 rounded-lg border-none cursor-pointer font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-lg;
+    background: linear-gradient(135deg, var(--primary), #0891b2);
+    color: white;
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+  }
+
+  .btn-primary:hover {
+    @apply -translate-y-0.5;
+    box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
+  }
+
+  .btn-primary:active {
+    @apply translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 rounded-lg border border-cyan-500 bg-transparent cursor-pointer font-medium transition-all duration-200;
+    color: var(--primary);
+  }
+
+  .btn-secondary:hover {
+    @apply bg-cyan-500 bg-opacity-10;
+  }
+
+  .text-green {
+    @apply text-cyan-400;
+  }
+
+  .text-red {
+    @apply text-rose-500;
+  }
+
+  input, textarea, select {
+    @apply bg-opacity-60 border border-cyan-500 rounded-lg py-3 px-4 text-white outline-none transition-all duration-200;
+    background-color: rgba(10, 17, 26, 0.6);
+    border-color: var(--border);
+  }
+
+  input:focus, textarea:focus, select:focus {
+    @apply border-opacity-100 shadow-lg;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.2);
+  }
+
+  input::placeholder, textarea::placeholder {
+    @apply text-slate-400;
+  }
+
+  .table {
+    @apply w-full border-collapse;
+  }
+
+  .table th {
+    @apply bg-opacity-30 border-b border-cyan-500 py-3 px-4 text-left font-semibold;
+    background-color: rgba(6, 182, 212, 0.1);
+  }
+
+  .table td {
+    @apply border-b border-cyan-500 border-opacity-20 py-3 px-4;
+  }
+
+  .table tr:hover {
+    @apply bg-opacity-10;
+    background-color: rgba(6, 182, 212, 0.05);
+  }
+}
+
+@layer utilities {
+  .animate-fade {
+    @apply transition-all duration-500;
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(6, 182, 212, 0.2) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    @apply w-1.5;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-cyan-500 rounded-full bg-opacity-20;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-opacity-40;
+  }
+
+  .bg-glass {
+    background-color: var(--glass);
+  }
+
+  .border-cyan {
+    border-color: var(--border);
+  }
+
+  .text-primary {
+    color: var(--text-primary);
+  }
+
+  .text-secondary {
+    color: var(--text-secondary);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    @apply opacity-0 translate-y-2.5;
+  }
+  to {
+    @apply opacity-100 translate-y-0;
+  }
+}

@@ -1,0 +1,201 @@
+/* App.css - Tailwind CSS Components */
+
+/* Hero Section */
+.hero {
+  @apply relative;
+}
+
+.hero .base,
+.hero .framework,
+.hero .vite {
+  @apply mx-auto;
+}
+
+.hero .base {
+  @apply w-40 relative z-0;
+}
+
+.hero .framework,
+.hero .vite {
+  @apply absolute;
+}
+
+.hero .framework {
+  @apply z-10 top-8 h-7;
+  transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg) scale(1.4);
+}
+
+.hero .vite {
+  @apply z-0 top-28;
+  transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg) scale(0.8);
+}
+
+/* Center Content */
+#center {
+  @apply flex flex-col gap-6 justify-center items-center flex-grow;
+}
+
+@media (max-width: 1024px) {
+  #center {
+    @apply py-8 px-5 gap-4;
+  }
+}
+
+/* Next Steps Section */
+#next-steps {
+  @apply flex border-t border-cyan-500;
+}
+
+#next-steps > div {
+  @apply flex-1 py-8 px-8;
+}
+
+@media (max-width: 1024px) {
+  #next-steps {
+    @apply flex-col;
+  }
+
+  #next-steps > div {
+    @apply py-6 px-5 text-center;
+  }
+}
+
+.icon {
+  @apply mb-4 w-5 h-5;
+}
+
+#docs {
+  @apply border-r border-cyan-500;
+}
+
+@media (max-width: 1024px) {
+  #docs {
+    @apply border-r-0 border-b border-cyan-500;
+  }
+}
+
+/* Next Steps Links */
+#next-steps ul {
+  @apply flex flex-wrap gap-2 mt-8;
+  list-style: none;
+  padding: 0;
+}
+
+#next-steps ul li {
+  @apply flex;
+}
+
+#next-steps ul a {
+  @apply text-slate-100 text-sm rounded py-1.5 px-3 flex items-center gap-2 no-underline transition-shadow duration-300;
+  background: rgba(6, 182, 212, 0.1);
+}
+
+#next-steps ul a:hover {
+  @apply shadow-lg;
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+}
+
+.logo {
+  @apply h-4;
+}
+
+.button-icon {
+  @apply h-4 w-4;
+}
+
+@media (max-width: 1024px) {
+  #next-steps ul {
+    @apply justify-center;
+  }
+
+  #next-steps ul li {
+    @apply flex-1 basis-1/2;
+  }
+
+  #next-steps ul a {
+    @apply w-full justify-center;
+  }
+}
+
+/* Chart Styling */
+.chart-container {
+  @apply w-full h-80 rounded-lg bg-opacity-20 p-4;
+  background-color: rgba(6, 182, 212, 0.05);
+}
+
+/* Stock Card */
+.stock-card {
+  @apply bg-opacity-70 backdrop-blur-md border border-cyan-500 border-opacity-20 rounded-xl p-4 transition-all duration-300 hover:border-opacity-100 hover:shadow-lg;
+  background-color: rgba(26, 35, 50, 0.7);
+}
+
+/* Alert Badge */
+.alert-badge {
+  @apply inline-block px-3 py-1 rounded-full text-xs font-semibold;
+  background-color: rgba(6, 182, 212, 0.2);
+  color: #22d3ee;
+}
+
+.alert-badge.error {
+  @apply bg-rose-500 bg-opacity-20 text-rose-400;
+}
+
+.alert-badge.success {
+  @apply bg-green-500 bg-opacity-20 text-green-400;
+}
+
+/* Loading Spinner */
+.spinner {
+  @apply inline-block w-4 h-4 border-2 border-t-cyan-400 border-r-cyan-400 border-b-transparent border-l-transparent rounded-full;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    @apply rotate-360;
+  }
+}
+
+/* Responsive Grid */
+.grid-responsive {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4;
+}
+
+.grid-responsive-2 {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-4;
+}
+
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+}
